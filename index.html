@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0"
+    />
+    <title>Jamu Dapoer Niswah · Linktree</title>
+    <!-- Bootstrap Icons (alternatif Font Awesome) -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <!-- Google Font (opsional, untuk aksen brutal) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background: #f5f1eb;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+        padding: 1.5rem;
+        margin: 0;
+        /* texture brutalist tipis */
+        background-image:
+          linear-gradient(45deg, #d9d0c5 1px, transparent 1px),
+          linear-gradient(-45deg, #d9d0c5 1px, transparent 1px);
+        background-size: 20px 20px;
+        background-position:
+          0 0,
+          10px 10px;
+      }
+
+      .brutal-card {
+        max-width: 640px;
+        width: 100%;
+        background: #fefcf7;
+        border: 4px solid #1e1e1e;
+        box-shadow: 12px 12px 0 #1e1e1e;
+        padding: 2rem 1.8rem 2.2rem;
+        transition: all 0.25s ease;
+        position: relative;
+      }
+
+      /* efek hover brutal */
+      .brutal-card:hover {
+        box-shadow: 8px 8px 0 #1e1e1e;
+        transform: translate(2px, 2px);
+      }
+
+      /* header logo + nama toko */
+      .brand-header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        margin-bottom: 2rem;
+        border-bottom: 3px solid #1e1e1e;
+        padding-bottom: 1.5rem;
+      }
+
+      .logo-wrapper {
+        width: 120px;
+        height: 120px;
+        background: #e8e1d8;
+        border: 4px solid #1e1e1e;
+        border-radius: 60px 60px 12px 12px; /* sentuhan brutal */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 1rem;
+        transition:
+          border-radius 0.2s ease,
+          transform 0.2s ease;
+        overflow: hidden;
+        box-shadow: 6px 6px 0 #1e1e1e;
+      }
+
+      .logo-wrapper:hover {
+        border-radius: 12px 12px 60px 60px;
+        transform: scale(1.02);
+      }
+
+      /* tempat anda meletakkan gambar logo */
+      .logo-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        background: #d6cdc0; /* fallback kalau gambar belum ada */
+        /* ganti src di bagian html */
+      }
+
+      /* jika tidak pakai gambar, bisa pakai teks */
+      .logo-placeholder {
+        font-size: 3.2rem;
+        font-weight: 700;
+        color: #1e1e1e;
+        letter-spacing: -2px;
+        background: #e8e1d8;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .shop-name {
+        font-size: 2.1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: -1px;
+        line-height: 1.1;
+        color: #1e1e1e;
+        margin-top: 0.25rem;
+      }
+
+      .tagline {
+        font-size: 1.1rem;
+        font-weight: 400;
+        background: #1e1e1e;
+        color: #fefcf7;
+        padding: 0.25rem 1.2rem;
+        display: inline-block;
+        margin-top: 0.4rem;
+        letter-spacing: 0.5px;
+        border: 2px solid #1e1e1e;
+        text-transform: lowercase;
+      }
+
+      /* daftar link */
+      .link-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin: 1.8rem 0 2rem;
+      }
+
+      .link-item {
+        display: flex;
+        align-items: center;
+        background: #f5f1eb;
+        border: 3px solid #1e1e1e;
+        padding: 0.9rem 1.5rem;
+        box-shadow: 6px 6px 0 #1e1e1e;
+        transition: all 0.15s ease;
+        text-decoration: none;
+        color: #1e1e1e;
+        font-weight: 600;
+        gap: 1rem;
+        position: relative;
+      }
+
+      .link-item:hover {
+        transform: translate(2px, 2px);
+        box-shadow: 3px 3px 0 #1e1e1e;
+        background: #fffcf7;
+      }
+
+      .link-item:active {
+        transform: translate(4px, 4px);
+        box-shadow: 0px 0px 0 #1e1e1e;
+      }
+
+      .link-item i {
+        font-size: 1.9rem;
+        width: 2.4rem;
+        text-align: center;
+        color: #1e1e1e;
+        transition: transform 0.2s ease;
+      }
+
+      .link-item:hover i {
+        transform: scale(1.15) rotate(-3deg);
+      }
+
+      .link-text {
+        flex: 1;
+        font-size: 1.05rem;
+        letter-spacing: -0.2px;
+        text-transform: uppercase;
+        font-weight: 600;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.2rem 0.6rem;
+      }
+
+      .link-sub {
+        font-weight: 400;
+        text-transform: none;
+        font-size: 0.85rem;
+        color: #2d2d2d;
+        background: #e8e1d8;
+        padding: 0.1rem 0.8rem;
+        border: 2px solid #1e1e1e;
+        letter-spacing: 0.3px;
+      }
+
+      .link-arrow {
+        font-size: 1.4rem;
+        margin-left: auto;
+        opacity: 0.5;
+        transition: all 0.2s ease;
+      }
+
+      .link-item:hover .link-arrow {
+        opacity: 1;
+        transform: translateX(6px);
+      }
+
+      /* lokasi khusus (maps) */
+      .link-location .link-text {
+        font-weight: 600;
+      }
+
+      .link-location i {
+        font-size: 2rem;
+      }
+
+      /* footer kecil */
+      .footer-brutal {
+        border-top: 3px solid #1e1e1e;
+        margin-top: 1.8rem;
+        padding-top: 1.2rem;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.5rem 1.2rem;
+        font-size: 0.8rem;
+        font-weight: 400;
+        text-transform: uppercase;
+        color: #1e1e1e;
+      }
+
+      .footer-brutal span {
+        background: #1e1e1e;
+        color: #fefcf7;
+        padding: 0.1rem 0.8rem;
+        border: 2px solid #1e1e1e;
+      }
+
+      /* responsive */
+      @media (max-width: 480px) {
+        .brutal-card {
+          padding: 1.5rem 1rem 1.8rem;
+          box-shadow: 8px 8px 0 #1e1e1e;
+        }
+        .shop-name {
+          font-size: 1.7rem;
+        }
+        .logo-wrapper {
+          width: 100px;
+          height: 100px;
+        }
+        .link-item {
+          padding: 0.7rem 1rem;
+          gap: 0.6rem;
+        }
+        .link-item i {
+          font-size: 1.6rem;
+          width: 2rem;
+        }
+        .link-text {
+          font-size: 0.9rem;
+          flex-wrap: wrap;
+        }
+        .link-sub {
+          font-size: 0.75rem;
+          padding: 0.05rem 0.6rem;
+        }
+        .tagline {
+          font-size: 0.95rem;
+          padding: 0.15rem 1rem;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .link-item {
+          flex-wrap: wrap;
+          justify-content: center;
+        }
+        .link-arrow {
+          display: none;
+        }
+      }
+
+      /* animasi transisi smooth untuk semua */
+      .brutal-card,
+      .link-item,
+      .logo-wrapper,
+      .link-item i,
+      .link-arrow {
+        transition: all 0.2s cubic-bezier(0.2, 0.9, 0.4, 1);
+      }
+
+      /* smooth hover untuk seluruh card */
+      .brutal-card {
+        transition:
+          box-shadow 0.2s ease,
+          transform 0.2s ease;
+      }
+
+      /* sentuhan ekstra: link item beda untuk grab */
+      .link-grab {
+        background: #f0ebe3;
+        border-color: #1e1e1e;
+      }
+      .link-grab:hover {
+        background: #fcf6ed;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="brutal-card">
+      <!-- HEADER dengan LOGO (ganti src logo anda) -->
+      <div class="brand-header">
+        <div class="logo-wrapper">
+          <!-- ============================================= -->
+          <!-- LETAKKAN GAMBAR LOGO ANDA DI BAWAH INI        -->
+          <!-- Ganti src="..." dengan path gambar logo anda  -->
+          <!-- ============================================= -->
+          <img
+            class="logo-img"
+            src="https://dapoerniswah.vercel.app/assets/img/logo.png"
+            alt="Logo Jamu Dapoer Niswah"
+          />
+          <!-- Jika tidak ada gambar, gunakan placeholder di bawah (comment) -->
+          <!-- <div class="logo-placeholder">JDN</div> -->
+        </div>
+        <div class="shop-name">JAMU DAPOER NISWAH</div>
+        <div class="tagline">Sehat tanpa obat</div>
+      </div>
+
+      <!-- DAFTAR LINK -->
+      <div class="link-grid">
+        <!-- WHATSAPP OWNER -->
+        <a
+          href="https://wa.me/6285370473784"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-item"
+        >
+          <i class="bi bi-whatsapp"></i>
+          <span class="link-text">
+            WhatsApp
+            <span class="link-sub">Owner</span>
+          </span>
+          <span class="link-arrow"><i class="bi bi-chevron-right"></i></span>
+        </a>
+
+        <!-- WHATSAPP ADMIN -->
+        <a
+          href="https://wa.me/6281376097740"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-item"
+        >
+          <i class="bi bi-whatsapp"></i>
+          <span class="link-text">
+            WhatsApp
+            <span class="link-sub">Admin</span>
+          </span>
+          <span class="link-arrow"><i class="bi bi-chevron-right"></i></span>
+        </a>
+
+        <!-- INSTAGRAM -->
+        <a
+          href="https://instagram.com/dapoer_niswah"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-item"
+        >
+          <i class="bi bi-instagram"></i>
+          <span class="link-text">
+            Instagram
+            <span class="link-sub">@dapoer_niswah</span>
+          </span>
+          <span class="link-arrow"><i class="bi bi-chevron-right"></i></span>
+        </a>
+
+        <!-- TIKTOK -->
+        <a
+          href="https://tiktok.com/@jamudapoerniswah"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-item"
+        >
+          <i class="bi bi-tiktok"></i>
+          <span class="link-text">
+            TikTok
+            <span class="link-sub">@jamudapoerniswah</span>
+          </span>
+          <span class="link-arrow"><i class="bi bi-chevron-right"></i></span>
+        </a>
+
+        <!-- WEBSITE -->
+        <a
+          href="https://dapoerniswah.vercel.app/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-item"
+        >
+          <i class="bi bi-globe2"></i>
+          <span class="link-text">
+            Website
+            <span class="link-sub">dapoerniswah.vercel.app</span>
+          </span>
+          <span class="link-arrow"><i class="bi bi-chevron-right"></i></span>
+        </a>
+
+        <!-- LOKASI (MAPS) -->
+        <a
+          href="https://maps.app.goo.gl/PRhxDoRCByRT3Qc59"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-item link-location"
+        >
+          <i class="bi bi-geo-alt-fill"></i>
+          <span class="link-text">
+            Lokasi
+            <span class="link-sub">Gg. Karya, Medan Marelan</span>
+          </span>
+          <span class="link-arrow"><i class="bi bi-chevron-right"></i></span>
+        </a>
+
+        <!-- GRAB -->
+        <a
+          href="https://r.grab.com/g/2-1-6-C6W2L36EC4LVRJ"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-item link-grab"
+        >
+          <i class="bi bi-box-seam"></i>
+          <span class="link-text">
+            Grab
+            <span class="link-sub">pesan antar</span>
+          </span>
+          <span class="link-arrow"><i class="bi bi-chevron-right"></i></span>
+        </a>
+      </div>
+
+      <!-- footer brutal -->
+      <div class="footer-brutal">
+        <span>#JamuDapoerNiswah</span>
+        <span>Sehat tanpa obat</span>
+      </div>
+    </div>
+
+    <!-- (opsional) jika ingin icon bootstrap terload dengan baik, sudah include di head -->
+  </body>
+</html>
